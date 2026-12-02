@@ -60,3 +60,13 @@ Para revertir, usar un commit de reversión o la versión anterior del Worker. N
 ## Publicación comprobada — 9 de noviembre de 2026
 
 Fuente de ejecución: `863ba49`. Versión: `aedf144a-32cd-440e-add3-c2c48cfb1965`. Se conservaron las variables existentes al publicar. Se verificaron las páginas ES/EN, el nombre opcional y la continuidad de sección, además de las ocho páginas nuevas de actividades e índices. Las 25 pruebas del servicio/política y 53 de navegador terminaron correctamente. No se repitieron envíos reales de prueba ni migraciones remotas. Pinterest e Instagram están enlazados al pie; las cuentas públicas se comprobaron.
+
+## Revisión de seguridad — 2 diciembre 2026
+
+Se fuerza `ws >=8.23.0` dentro de las dependencias de desarrollo de Wrangler/Miniflare mediante `overrides`; el lockfile fija 8.23.1. Corrige GHSA-37g9-w4hg-h9qr (agotamiento de memoria por respuestas pong automáticas). La versión anterior era 8.21.0. No se degrada Wrangler al major 3 que proponía `npm audit fix --force`.
+
+Esta dependencia corresponde a las herramientas de desarrollo; no se importa en el Worker ni se sirve al visitante. No se modifican assets, código del Worker, bindings o datos. `npm audit` termina con cero avisos conocidos; 25 pruebas de servicio/política, 53 de navegador y comprobación de 18 páginas pasan. Build y publicación simulada también pasan; el entorno local arranca con Miniflare corregido.
+
+La web pública respondió correctamente a páginas ES/EN y rechazó métodos, origen, correo y token inválidos. Los archivos públicos comprobados coinciden con esta fuente (normalizando saltos de línea en analytics.js). No se repitieron solicitudes reales de recursos ni envíos de correo. Wrangler no dispone de sesión autenticada actual para listar versiones: no se afirma haber identificado una versión nueva ni haber publicado un Worker. La última versión documentada sigue siendo aedf144a-32cd-440e-add3-c2c48cfb1965, sin comprobación actual desde la cuenta. La corrección de herramientas queda en el repositorio y no requiere un cambio del Worker público.
+
+Fuente del aviso: https://github.com/websockets/ws/security/advisories/GHSA-37g9-w4hg-h9qr . Reconsiderar el override cuando Wrangler incluya una versión parcheada de forma nativa.
