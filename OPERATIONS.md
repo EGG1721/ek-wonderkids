@@ -70,3 +70,9 @@ Esta dependencia corresponde a las herramientas de desarrollo; no se importa en 
 La web pública respondió correctamente a páginas ES/EN y rechazó métodos, origen, correo y token inválidos. Los archivos públicos comprobados coinciden con esta fuente (normalizando saltos de línea en analytics.js). No se repitieron solicitudes reales de recursos ni envíos de correo. Wrangler no dispone de sesión autenticada actual para listar versiones: no se afirma haber identificado una versión nueva ni haber publicado un Worker. La última versión documentada sigue siendo aedf144a-32cd-440e-add3-c2c48cfb1965, sin comprobación actual desde la cuenta. La corrección de herramientas queda en el repositorio y no requiere un cambio del Worker público.
 
 Fuente del aviso: https://github.com/websockets/ws/security/advisories/GHSA-37g9-w4hg-h9qr . Reconsiderar el override cuando Wrangler incluya una versión parcheada de forma nativa.
+
+## Revisión de seguridad — 16 diciembre 2026
+
+Actualización compatible de semver 7.8.5 a 7.8.6 en package-lock.json, dependencia de desarrollo transitiva de sharp. Corrige GHSA-rfgr-cjwv-66j6 / CVE-2026-137201: rangos de versiones maliciosos pueden consumir CPU excesiva al analizarlos. No hay entrada de rangos de versiones de visitantes en el Worker ni evidencia de explotación. No cambia sharp, Wrangler, ws, código servido, bindings o datos.
+
+npm audit pasa de un aviso moderado a cero avisos conocidos. Se revisó el cambio limitado a versión, URL e integridad de semver. Revertir mediante commit de reversión si fuese necesario; no hay migraciones. Fuente: https://github.com/advisories/GHSA-rfgr-cjwv-66j6 . No interpretar la corrección de herramientas como prueba de una vulnerabilidad explotable en el sitio público.
