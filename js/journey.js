@@ -10,6 +10,10 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   updateLanguage();
   window.addEventListener("hashchange", updateLanguage);
+  // Read the current section again when navigating, even if hashchange is pending.
+  document.querySelectorAll("a.language").forEach((link) => {
+    link.addEventListener("click", updateLanguage);
+  });
   if (!("IntersectionObserver" in window)) return;
   const observer = new IntersectionObserver(
     (entries) => {
