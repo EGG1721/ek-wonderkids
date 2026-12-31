@@ -44,6 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
     .querySelector(".sample-reading")
     ?.addEventListener("toggle", (event) => {
       if (event.target.open)
-        window.ekwTrack?.("sample_read", { scene: "talking-with-dad" });
+        window.ekwTrack?.("sample_read", {
+          scene: event.target.dataset.scene || "talking-with-dad",
+        });
     });
 });
